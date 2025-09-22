@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            background-image: url("{% static 'images/worldmsp.png' %}");
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        .parent{
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            
+            width: 1400px;
+            height: auto;
+            padding:30px;
+            /* border: 1px solid red; */
+            z-index: 10;
+        }
+            .parent p{
+                     /* backdrop-filter: blur(5px); */
+                    /* background-color: hsla(0, 0%, 50%, 0.151); */
+                    height: 30px;
+                    padding:10px;
+                    width: 600px;
+                    /* text-align: center; */
+                    vertical-align:middle;
+                    box-shadow: 0px 0px 8px grey;
+                    color:white;
+                      width: 300px;
+      padding: 20px;
+      border-radius: 15px;
+
+      /* Semi-transparent gradient */
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.25),
+        rgba(255, 255, 255, 0.05)
+      );
+
+      /* Glass border & shadow */
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+
+      text-align: center;
+      color: white;
+    }
+            
+            .flag{
+                position: fixed;
+                z-index:-10;
+                height: auto;
+                width: 1470px;
+                top: -100px;
+                left: 10px;
+            }
+            .child1{
+                margin-top: -40px;
+                margin-right: 40px;
+            }
+            
+    </style>
+</head>
+<body>
+    
+    </a>
+    {% if form %}
+    <form action="" method="post">
+        {% csrf_token %}
+        <label for="">Country Name: </label>
+        <input type="text" name="country" id="" placeholder="Country Name">
+        <button type="submit">Search</button>
+    </form>
+    {% else %}
+    <a href="{% url 'index' %}"><button>Back</button></a>
+    <!-- {{data}} --> <div class="parent">
+        <div class="child1">
+            
+            {% for i in l %}
+            <p><b>Name </b>: {{i.name}}</p>
+            <p><b>official</b> : {{i.official}}</p>
+            {% if i.independent %}
+            <p><b>independent</b> : ✅</p>
+            {% else %}
+            <p><b>independent</b> : ❌</p>
+            {% endif  %}
+            
+            <p><b>currency</b> : {{i.currency}}</p>
+            <p><b>capital</b> : {{i.capital}}</p>
+            <p><b>altspell</b> : {{i.altSpellings}}</p>
+            <p><b>region</b> : {{i.region}}</p>
+            <p><b>subregion</b> : {{i.subregion}}</p>
+            <p><b>latlang</b> : {{i.latlng}}</p>
+            <p><b>borders</b> : {{i.borders}}</p>
+            <p><b>area</b> : {{i.area}}</p>
+            <p><b>maps</b> : </p>
+            <iframe src="{{i.maps}}" frameborder="0" height="400" width="400"></iframe>
+            
+            
+        </div>
+        <div class="child2">
+            <p><b>calling code </b>: {{i.callingcode}}</p>
+            <p><b>population</b> : {{i.population}}</p>
+            <p><b>timezones</b> : {{i.timezones}}</p>
+            <p><b>continents</b> : {{i.continents}}</p>
+            <p><b>startOfWeek</b> : {{i.startOfWeek}}</p>
+            <p><b>languages</b> : {{i.languages}}</p>
+            <p><b>code</b> : {{i.code}}</p>
+            
+            <img src="{{i.coatOfArms}}" alt="no" height="167">
+            <img height="250"   src="{{i.flags}}" alt="no">
+            <!-- <img   class="flag" src="{{i.flags}}" alt="no"> -->
+
+
+    {% endfor loop %}
+    {% endif %}
+     </div>
+    </div>
+    
+</body>
+</html>
